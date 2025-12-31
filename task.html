@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2 id="output"> </h2> <hr>
+    <h2 id="second">more than 60 marks <br> </h2> <hr>
+    <h2 id="third"> count departments <br></h2> <hr>
+    <h2 id="fourth">Find the student with the highest <br></h2> <hr> 
+    <h2 id="fifth">Calculate the average marks of all students  <br></h2> <hr>
+    <h2 id="six">Display only CSE students in HTML <br></h2> <hr>
+    <h2 id="seven">Sort students by marks in descending order <br></h2> <hr>
+    <h2 id="eight">Add a new student object and update the HTML list <br></h2> <hr>
+    <h3 id="nine">Display students in a table with columns: Name, Marks, Department</h3>
+    <table border="1" cellpadding="8">
+  <thead>
+    <tr>
+        <th>Id</th>
+        <th>Name</th>
+        <th>Marks</th>
+        <th>Department</th>
+    </tr>
+  </thead>
+  <tbody id="studentTable"></tbody>
+</table>
+
+    <script>
+        const students = [
+
+  { id: 1, name: "Amit", marks: 78, department: "CSE" },
+
+  { id: 2, name: "Priya", marks: 92, department: "ECE" },
+
+  { id: 3, name: "Rahul", marks: 45, department: "MECH" },
+
+  { id: 4, name: "Sneha", marks: 66, department: "CSE" },
+
+  { id: 5, name: "Kiran", marks: 88, department: "ECE" },
+
+  { id: 6, name: "Ramu", marks: 98, department: "EEE" },
+
+  { id: 7, name: "Pavan", marks: 90, department: "EEE" },
+
+  { id: 8, name: "Rajesh", marks: 98, department: "MECH" },
+
+  { id: 9, name: "Sharma", marks: 78, department: "ECE" },
+
+  { id: 10, name: "Kumar", marks: 75, department: "CSE" }
+
+];
+// let studentinfo = students.forEach(function(s){
+//     document.writeln(
+//         "Id : " +s.id +"&nbsp;&nbsp;" + 
+//         "name : "+s.name + "&nbsp;&nbsp;" + 
+//         "marks : "+s.marks + "&nbsp;&nbsp;" + 
+//         "department : "+s.department +"<br>"
+//     );
+//     return s;
+// });
+
+let studentinfo = students.forEach(function(s){
+    document.getElementById("output").innerHTML +=
+    `Id : ${s.id} 
+    Name : ${s.name} 
+    Marks : ${s.marks} 
+    Department : ${s.department}  <br> `
+    return s;
+});
+
+let two = students.filter(function(a){
+     document.getElementById("second").innerHTML +=
+    `Id : ${a.id} 
+    Name : ${a.name} 
+    Marks : ${a.marks} 
+    Department : ${a.department}  <br> `
+    return a.marks > 60;
+});
+// console.log(two);
+
+// Count how many students belong to each department.
+
+cse=0;eee=0;ece=0;mech=0;
+students.forEach(function(d){
+    if(d.department==="CSE"){
+        cse++;
+    }else if(d.department==="EEE"){
+        eee++;
+    }else if(d.department==="ECE"){
+        ece++;
+    }else if(d.department==="MECH"){
+        mech++;
+    }
+});
+document.getElementById("third").innerHTML = 
+    `CSE : ${cse} <br>
+     ECE : ${ece} <br>
+     EEE : ${eee} <br>
+     MECH : ${mech} `;
+
+     //Find the student with the highest marks.
+
+     let hightmarks = students.sort(function(m,n){
+       
+        return n.marks-m.marks;
+     })
+    //  console.log(hightmarks);
+
+      document.getElementById("fourth").innerHTML = 
+        `Hight Marks : ${hightmarks[0].marks} - ${hightmarks[0].name}`;
+
+
+        //Calculate the average marks of all students.
+
+        let average = students.reduce(function(sum,k){
+            return sum+k.marks;
+        },0);
+        let avg = average/students.length;
+
+        document.getElementById("fifth").innerHTML = 
+        `average marks : ${avg}`;
+
+        // Display only CSE students in HTML.
+
+        let csestu = students.filter(function(s){
+        return s.department === "CSE";
+        });
+        let output=csestu.forEach(function(s){
+            document.getElementById("six").innerHTML +=
+        `Id: ${s.id}, Name: ${s.name}, Marks: ${s.marks}, Dept: ${s.department}<br>`;
+        });
+
+        //Sort students by marks in descending order.
+
+        let sorted = students.sort(function(s,r){
+            return r.marks-s.ma
+        })
+        sorted.forEach(function(s){
+        document.getElementById("seven").innerHTML +=
+        `Id : ${s.id} 
+        Name : ${s.name} 
+        Marks : ${s.marks} 
+        Department : ${s.department}  <br> `
+        return s;
+        });
+
+        //Add a new student object and update the HTML list.
+
+        let newdata = {id:11 , name:"hari", marks:79, department:"EEE"}
+        students.push(newdata);
+
+        students.forEach(function(s){
+        document.getElementById("eight").innerHTML +=
+        `Id : ${s.id} 
+        Name : ${s.name} 
+        Marks : ${s.marks} 
+        Department : ${s.department}  <br> `
+        return s;
+        });
+
+        // Display students in a table with columns: Name, Marks, Department
+
+        function displayTable(){
+        let output=students.forEach(function(s){       
+    });
+    document.getElementById("studentTable").innerHTML +=  
+       ` <tr>
+          <td>${s.id}</id>
+          <td>${s.name}</td>
+          <td>${s.marks}</td>
+          <td>${s.department}</td>
+        </tr>`;
+  }
+
+  displayTable();
+
+    </script>
+</body>
+</html>
